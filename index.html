@@ -261,15 +261,15 @@ input[type="range"] {
 
 .bg-custom-image {
     position: absolute;
-    width: 150%;
-    height: 150%;
-    top: -25%;
-    left: -25%;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
     background-repeat: repeat;
     background-size: 300px;
     background-position: center;
-    opacity: 0.08 !important;
-    transform: rotate(90deg);
+    opacity: 0.08;
+    transform: none;
     z-index: 1;
     pointer-events: none;
 }
@@ -624,7 +624,7 @@ input[type="range"] {
             if (s.dates) { inputDates.value = s.dates; inputDates.dispatchEvent(new Event('input')); }
 
             // Восстанавливаем фон
-            if (s.bgScale) { document.getElementById('bgScale').value = s.bgScale; document.getElementById('valScale').textContent = s.bgScale + 'px'; document.getElementById('bgCustomImage').style.backgroundSize = s.bgScale + 'px'; }
+            if (s.bgScale) { document.getElementById('bgScale').value = s.bgScale; document.getElementById('valScale').textContent = s.bgScale + 'px'; const size = s.bgScale >= 800 ? 900 : s.bgScale; document.getElementById('bgCustomImage').style.backgroundSize = size + 'px'; }
             if (s.bgOpacity) { document.getElementById('bgOpacity').value = s.bgOpacity; document.getElementById('valOpacity').textContent = s.bgOpacity + '%'; document.getElementById('bgCustomImage').style.opacity = s.bgOpacity / 100; }
             if (s.bgRotate) { document.getElementById('bgRotate').value = s.bgRotate; document.getElementById('valRotate').textContent = s.bgRotate + '°'; document.getElementById('bgCustomImage').style.transform = `rotate(${s.bgRotate}deg)`; }
 
@@ -676,7 +676,8 @@ input[type="range"] {
         bgScale.addEventListener('input', function(e) {
             const val = e.target.value;
             valScale.textContent = val + 'px';
-            bgCustomImage.style.backgroundSize = `${val}px`;
+            const size = val >= 800 ? 900 : val;
+          bgCustomImage.style.backgroundSize = `${size}px`;
             saveSettings();
         });
 
