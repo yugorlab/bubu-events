@@ -219,7 +219,9 @@ input[type="range"] {
     background: #ffffff;
     position: relative;
     overflow: hidden;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     box-shadow: none;
 }
 
@@ -325,17 +327,17 @@ input[type="range"] {
 ========================= */
 
 .card-white {
-    position: absolute;
-    top: 75px;
-    left: 65px;
-    margin: 0;
+    position: relative;
+    top: auto;
+    left: auto;
+    margin-top: 50px;
     background: #ffffff;
     padding: 14px 28px;
     border-radius: 50px;
     z-index: 10;
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
     text-align: center;
-    max-width: 55%;
+    max-width: 85%;
     transition: all 0.2s ease;
     border: 1px solid #eeeeee;
 }
@@ -356,23 +358,23 @@ input[type="range"] {
 ========================= */
 
 .card-accent {
-    position: absolute;
-    top: 190px;
-    left: 65px;
-    margin: 0;
-    background: var(--kyodo-blue) !important;
-    padding: 28px 30px;
-    border-radius: 20px;
-    z-index: 10;
-    box-shadow: 0 8px 22px rgba(0, 191, 240, 0.22);
-    text-align: left;
-    transition: all 0.2s ease;
-    border: none;
-    max-width: 55%;
+    position: relative;
+    top: auto;
+    left: auto;
+    margin-top: -25px;
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+    padding: 22px 35px;
+    border-radius: 18px;
+    z-index: 20;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    transition: background 0.5s ease, all 0.2s ease;
+    border: 2px solid rgba(255,255,255,0.7);
+    max-width: 85%;
 }
 
 .card-accent h2 {
-    color: #ffffff !important;
+    color: #ffffff;
     font-size: 48px;
     font-weight: 900;
     margin: 0 0 12px 0;
@@ -383,7 +385,7 @@ input[type="range"] {
 }
 
 .card-accent p {
-    color: #ffffff !important;
+    color: #ffffff;
     font-size: 19px;
     font-weight: 800;
     opacity: 1;
@@ -398,10 +400,10 @@ input[type="range"] {
 ========================= */
 
 .prize-container {
-    position: absolute;
-    top: 145px;
-    right: 65px;
-    margin: 0;
+    position: relative;
+    top: auto;
+    right: auto;
+    margin-top: 35px;
     width: 275px;
     height: 275px;
     z-index: 5;
