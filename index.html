@@ -14,6 +14,7 @@
     --accent-dark: #008fbd;
     --bg-dark: #ffffff;
     --card-radius: 20px;
+
     --kyodo-blue: #00bff0;
     --kyodo-red: #f00008;
     --kyodo-yellow: #ffe64a;
@@ -427,7 +428,18 @@ input[type="range"] {
     overflow: hidden;
     box-shadow:
         0 12px 30px rgba(0, 0, 0, 0.12),
-        0 0 0 8px #ffffff;
+}
+
+    
+.prize-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 8px solid #ffffff;
+    border-radius: 26px;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 10;
 }
 
 .prize-bg {
@@ -820,9 +832,6 @@ input[type="range"] {
             tempContainer.style.zIndex = '-9999';
 
             const clone = originalCover.cloneNode(true);
-            const originalCard = originalCover.querySelector('.card-white');
-            const clonedCard = clone.querySelector('.card-white');
-            clonedCard.style.border = getComputedStyle(originalCard).border;
             clone.style.transform = 'none';
             clone.style.position = 'relative';
             clone.style.top = '0';
