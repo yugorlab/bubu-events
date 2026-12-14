@@ -291,12 +291,12 @@ input[type="range"] {
 .bg-glow::before {
     content: "";
     position: absolute;
-    width: 300px;
-    height: 250px;
+    width: 0;
+    height: 0;
     top: 20px;
     left: -100px;
-    background: var(--accent-color);
-    clip-path: polygon(0 0, 100% 0, 0 100%);
+    border-top: 250px solid var(--accent-color);
+    border-right: 300px solid transparent;
     opacity: 0.75;
     pointer-events: none;
 }
