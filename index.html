@@ -423,12 +423,12 @@ input[type="range"] {
     z-index: 5;
     background: #ffffff;
     border-radius: 26px;
+    isolation: isolate;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.12),
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 
     
@@ -450,7 +450,7 @@ input[type="range"] {
     background-position: center;
     background-repeat: no-repeat;
     display: none;
-    border-radius: inherit;
+    border-radius: 0;
 }
 
 .placeholder-text {
