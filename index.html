@@ -14,7 +14,6 @@
     --accent-dark: #008fbd;
     --bg-dark: #ffffff;
     --card-radius: 20px;
-
     --kyodo-blue: #00bff0;
     --kyodo-red: #f00008;
     --kyodo-yellow: #ffe64a;
@@ -821,6 +820,9 @@ input[type="range"] {
             tempContainer.style.zIndex = '-9999';
 
             const clone = originalCover.cloneNode(true);
+            const originalCard = originalCover.querySelector('.card-white');
+            const clonedCard = clone.querySelector('.card-white');
+            clonedCard.style.border = getComputedStyle(originalCard).border;
             clone.style.transform = 'none';
             clone.style.position = 'relative';
             clone.style.top = '0';
